@@ -20,6 +20,9 @@ public class Patient {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "client_id", unique = true)
+    private String clientId;
+
     @Column(nullable = false, unique = true)
     private String prn;
 

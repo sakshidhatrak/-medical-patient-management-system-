@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
 
 public record PatientRequest(
+        String clientId,
         @NotBlank String firstName,
         String lastName,
         Integer age,
