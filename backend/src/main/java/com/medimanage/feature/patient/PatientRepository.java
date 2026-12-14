@@ -32,5 +32,7 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
 
     Optional<Patient> findByIdAndIsActiveTrue(Long id);
 
+    Optional<Patient> findByClientId(String clientId);
+
     long countByPrnStartingWith(String prefix);
 }

@@ -47,8 +47,15 @@ public class PatientService {
 
     @Transactional
     public PatientDto create(PatientRequest req, Long actorId) {
+        // Idempotency: if the client already created this patient (UUID known),
+        // return the existing record instead of inserting a duplicate.
+        if (req.clientId() != null && !req.clientId().isBlank()) {
+            var existing = repo.findByClientId(req.clientId());
+            if (existing.isPresent()) return PatientDto.from(existing.get());
+        }
         User actor = userRepo.findById(actorId).orElse(null);
         Patient p = Patient.builder()
+                .clientId(req.clientId())
                 .prn(generatePrn(req.firstName()))
                 .firstName(req.firstName())
                 .lastName(req.lastName() != null ? req.lastName() : "")

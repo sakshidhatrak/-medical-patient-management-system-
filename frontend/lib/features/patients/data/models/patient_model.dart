@@ -114,6 +114,7 @@ class PatientModel {
 
   Map<String, dynamic> toApiJson() => {
         'id': id,
+        'clientId': id,
         'firstName': firstName,
         'lastName': lastName,
         'age': age,
